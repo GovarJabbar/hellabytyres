@@ -163,3 +163,17 @@ form{padding:16px}
 .badges{flex-wrap:wrap;justify-content:flex-start}
 @media(max-width:870px){.badges{justify-content:center}}
 @media(max-width:380px){.badges{font-size:11px}.badges a span{font-size:12px}.badges{gap:7px}}
+
+.location-options{flex:0 1 510px;min-width:0}
+.locate-row{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin-top:8px}
+.locate-row small{color:#46566b;font-size:14px}
+#locate,#clear-gps,#send-pin,#gps-options>a:first-child{border:0;background:none;padding:0;color:#174ca3;font:700 15px/1.3 Archivo,sans-serif;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+#locate:hover,#gps-options button:hover{text-decoration:underline}
+#locate:disabled{opacity:.6;cursor:wait}
+#gps-status:not(:empty){margin-top:8px;background:white;padding:12px 15px;border-radius:10px;color:var(--navy);border-left:4px solid var(--orange)}
+#gps-options:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center}
+#gps-options .btn,#send-pin{grid-column:1/-1;justify-content:center;text-align:center}
+#gps-options .btn{padding:12px;font-size:16px;line-height:1.3}
+#clear-gps{color:#46566b}
+@media(max-width:870px){.coverage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.locate-row{gap:0 8px}.locate-row small{font-size:12px}}

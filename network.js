@@ -76,6 +76,7 @@ function listPlaces() {
   places.scrollTop = 0;
 }
 function selectPlace(name) {
+  clearGPS();
   selected = name;
   const road = motorways[name];
   byId('route').setAttribute('d',road || '');
@@ -131,6 +132,7 @@ for (const [road,x,y,anchor] of [
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>pick(i?'M1':'Maltby'));
 search.oninput=()=>{
+  clearGPS();
   const q=search.value.trim().toLowerCase();
   if(q) mode=/^(m\d|a\d)/.test(q) || (q==='m' && mode===1) ? 1 : 0;
   listPlaces();
@@ -142,4 +144,91 @@ search.oninput=()=>{
   }
 };
 search.onkeydown=e=>{if(e.key==='Enter'&&places.firstElementChild)pick(places.firstElementChild.textContent)};
+
+// Match on-device using the inverse of the UK map projection.
+// City centres are approximate. Do not infer motorway, address or service availability.
+function nearestTown(latitude, longitude) {
+  const rad = Math.PI/180;
+  let best = {miles: Infinity};
+  for (const [name,coords] of Object.entries(cities)) {
+    const [x,y] = coords.split(',').map(Number);
+    const lat = 50 + (569-y)/52, lon = (x-315)/31;
+    const a = Math.sin((lat-latitude)*rad/2)**2 +
+      Math.cos(latitude*rad)*Math.cos(lat*rad)*Math.sin((lon-longitude)*rad/2)**2;
+    const miles = 7918 * Math.asin(Math.sqrt(Math.min(1,a)));
+    if (miles < best.miles) best = {name,miles};
+  }
+  return best;
+}
+const locate = byId('locate'), statusLine = byId('gps-status');
+const gpsMarker = byId('gps-marker');
+let requestId = 0, pin = null;
+function clearGPS() {
+  requestId++;
+  pin = null;
+  gpsMarker.setAttribute('visibility','hidden');
+  gpsMarker.removeAttribute('transform');
+  byId('gps-options').hidden = true;
+  byId('area-link').removeAttribute('href');
+  statusLine.textContent = '';
+  locate.disabled = false;
+}
+function locationFailure(message) {
+  clearGPS();
+  statusLine.textContent = message+' Enter a postcode or choose a place on the map.';
+}
+function showGPS({latitude,longitude,accuracy}) {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+      latitude<49.8 || latitude>61 || longitude< -8.7 || longitude>2) {
+    return locationFailure('This location is outside the UK map.');
+  }
+  if (!Number.isFinite(accuracy) || accuracy>5000) {
+    return locationFailure('Your location is too approximate. Try again with precise location enabled.');
+  }
+  const {name,miles} = nearestTown(latitude,longitude);
+  pick(name);
+  pin = latitude.toFixed(6)+','+longitude.toFixed(6);
+  gpsMarker.setAttribute('transform','translate('+(315+longitude*31)+' '+(569-(latitude-50)*52)+')');
+  gpsMarker.setAttribute('visibility','visible');
+  const distance = miles<1 ? 'under 1 mile' : 'about '+Math.round(miles)+' mi';
+  statusLine.textContent = 'Nearest place on our map: '+name+' ('+distance+' away in a straight line). Blue dot: your location, accurate to about '+Math.ceil(accuracy)+' m.';
+  const area = byId('area-link');
+  area.textContent = 'Ask about '+name+' only ↗';
+  area.href = 'https://wa.me/447768699738?text='+encodeURIComponent('Hi, is mobile tyre fitting available in the '+name+' area?');
+  byId('gps-options').hidden = false;
+}
+locate.onclick = () => {
+  clearGPS();
+  const id = requestId;
+  statusLine.textContent = 'Finding your location…';
+  locate.disabled = true;
+  try {
+    navigator.geolocation.getCurrentPosition(
+      ({coords}) => { if (id===requestId) showGPS(coords); },
+      error => {
+        if (id!==requestId) return;
+        locationFailure(error.code===1 ? 'Location access is off.' :
+          error.code===3 ? 'Location request timed out.' : 'We couldn’t find your location.');
+      },
+      {enableHighAccuracy:true,maximumAge:0,timeout:12000}
+    );
+  } catch {
+    locationFailure('Location is unavailable on this device.');
+  }
+};
+function pinDraft(coordinates) {
+  return 'https://wa.me/447768699738?text='+encodeURIComponent(
+    'Hi, can you confirm mobile tyre fitting availability at my location? https://maps.google.com/?q='+coordinates);
+}
+byId('send-pin').onclick = () => {
+  if (!pin) return;
+  window.location.href = pinDraft(pin);
+};
+byId('clear-gps').onclick = () => {
+  clearGPS();
+  pick('Maltby');
+  locate.focus();
+};
+byId('postcode').addEventListener('input',clearGPS);
+window.addEventListener('pagehide',clearGPS);
 pick('Maltby');
