@@ -34,6 +34,22 @@ function shape(id, tag, attrs) {
   return node;
 }
 byId('coast').setAttribute('d',coast);
+const frame = byId('mapFrame');
+let zoom = 1;
+function centreSelection() {
+  const point = byId('target').getBoundingClientRect();
+  const box = frame.getBoundingClientRect();
+  frame.scrollBy(point.left+point.width/2-box.left-box.width/2,point.top+point.height/2-box.top-box.height/2);
+}
+function setZoom(level) {
+  zoom = level;
+  byId('uk').style.width = (zoom*100)+'%';
+  byId('zoomOut').disabled = zoom===1;
+  byId('zoomIn').disabled = zoom===3;
+  centreSelection();
+}
+byId('zoomIn').onclick = () => setZoom(zoom+1);
+byId('zoomOut').onclick = () => setZoom(zoom-1);
 const tabs = [...document.querySelectorAll('.filters button')];
 const search = byId('findPlace');
 const places = byId('places');
@@ -65,6 +81,7 @@ function selectPlace(name) {
   byId('route').setAttribute('d',road || '');
   const pos = road ? byId('route').getPointAtLength(byId('route').getTotalLength()/2) : null;
   byId('target').setAttribute('transform','translate('+(pos ? pos.x+','+pos.y : cities[name])+')');
+  if (zoom>1) centreSelection();
   const action = byId('enquire');
   action.textContent = 'Ask about ' + name + ' ↗';
   action.href = 'https://wa.me/447768699738?text='+encodeURIComponent('Hi, can you confirm mobile tyre fitting availability '+(road?'near ':'in ')+name+'? I can send my exact location.');
@@ -87,17 +104,17 @@ for (const [city,xy] of Object.entries(cities)) {
   const dot = shape('points','circle',{cx,cy,r:3.2});
   dot.onclick = () => pick(city);
 }
-for(const [name,x,y] of [['Inverness',272,142],['Aberdeen',315,198],['Glasgow',65,233],['Edinburgh',313,253],['Belfast',26,316],['Newcastle',333,307],['Leeds',360,361],['Manchester',87,378],['Maltby',380,403],['Birmingham',349,452],['Cardiff',92,495],['London',380,515],['Plymouth',80,568]]) {
+for(const [name,x,y] of [['Inverness',272,142],['Aberdeen',315,198],['Glasgow',49,233],['Edinburgh',313,253],['Belfast',26,316],['Newcastle',340,304],['Leeds',376,370],['Manchester',45,381],['Maltby',380,403],['Birmingham',352,463],['Cardiff',92,495],['London',380,515],['Plymouth',80,568]]) {
   const [cx,cy]=cities[name].split(',').map(Number);
   const left=x<cx;
-  shape('names','path',{d:'M'+cx+' '+cy+'L'+(left?x+name.length*8+3:x-4)+' '+(y-5),stroke:'#92b7d4','stroke-width':1,'pointer-events':'none'});
+  shape('names','path',{d:'M'+cx+' '+cy+'L'+(left?x+name.length*10+3:x-4)+' '+(y-5),stroke:'#92b7d4','stroke-width':1,'pointer-events':'none'});
   const label=shape('names','text',{x,y});
   label.textContent=name;
   label.onclick=()=>pick(name);
 }
 for (const [road,x,y,anchor] of [
-  ['M8',202,201,'212,261'],['M6',180,329,'230,333'],
-  ['M62',383,333,'279,377'],['M1',342,426,'277,418'],
+  ['M8',185,193,'212,261'],['M6',180,329,'230,333'],
+  ['M62',405,332,'279,377'],['M1',337,423,'277,418'],
   ['M5',154,447,'199,477'],['M4',250,535,'270,492'],
   ['M25',392,554,'315,503']]) {
   const shield = shape('names','g',{class:'shield',transform:'translate('+x+','+y+')'});
@@ -108,8 +125,8 @@ for (const [road,x,y,anchor] of [
     return el;
   }
   add('path',{d:'M0 0L'+(ax-x)+' '+(ay-y),stroke:'#75c6ff','pointer-events':'none'});
-  add('rect',{x:-20,y:-11,width:40,height:22,rx:5,fill:'#155baf',stroke:'#badfff'});
-  add('text',{'text-anchor':'middle',y:5}).textContent=road;
+  add('rect',{x:-25,y:-14,width:50,height:28,rx:5,fill:'#155baf',stroke:'#badfff'});
+  add('text',{'text-anchor':'middle',y:6}).textContent=road;
   shield.onclick=()=>pick(road);
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>pick(i?'M1':'Maltby'));

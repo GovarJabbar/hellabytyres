@@ -97,11 +97,9 @@ form{padding:16px}
 .scene{pointer-events:auto;position:relative}
 .drive{border:none;padding:0;background:none;width:100%;display:block;cursor:pointer}
 .drive img{width:100%;aspect-ratio:740/540}
-#network{background:#0b2545;color:white;padding:55px 0}
+#network{background:#0b2545;color:white;padding:30px 0}
 .atlas{display:grid;grid-template-columns:43% 52%;gap:5%;align-items:center}
-.explorer .eyebrow{justify-content:start;color:var(--orange)}
-.explorer .eyebrow:after{display:none}
-.explorer h2{margin:0;font-size:clamp(42px,4.5vw,66px)}
+.explorer h2{margin:0;font-size:clamp(35px,4vw,55px)}
 .explorer em{color:var(--orange);font:italic 1.05em Georgia,serif}
 .explorer p{color:#c9dcf2}
 .explorer label{font-size:14px;margin:22px 0 6px}
@@ -115,15 +113,21 @@ form{padding:16px}
 #places button{border-radius:20px;border:1px solid #476480;padding:6px 13px;font-size:14px;background:#153555}
 #places button:hover,#places button[aria-pressed=true]{background:var(--orange);color:var(--navy);border-color:var(--orange)}
 #enquire{margin-top:20px;text-align:center}
-#uk{display:block;width:100%;max-height:670px}
-#names text{font:700 15px Archivo,sans-serif;fill:white;paint-order:stroke;stroke:#0b2545;stroke-width:5;stroke-linejoin:round}
+.radar{position:relative;min-width:0}
+#mapFrame{width:min(100%,565px);aspect-ratio:520/635;overflow:auto;margin:auto;scrollbar-width:thin;scrollbar-color:#6586a5 transparent}
+#uk{display:block;width:100%;height:auto}
+.map-tools{position:absolute;top:6px;right:0;display:grid;gap:4px;z-index:1}
+.map-tools button{width:42px;height:42px;cursor:pointer;font:600 25px/1 Archivo,sans-serif;color:white;background:#163b60;border:1px solid #6886a3;border-radius:10px}
+.map-tools button:disabled{opacity:.5;cursor:default}
+.map-tools button:enabled:hover{background:#255981}
+#names text{font:750 20px Archivo,sans-serif;fill:white;paint-order:stroke;stroke:#0b2545;stroke-width:5;stroke-linejoin:round}
 #names text,#points circle,#roads path{cursor:pointer}
 #points circle:hover,#names text:hover{fill:var(--orange)}
 #roads path:hover{stroke:var(--orange);stroke-width:6}
 #route{pointer-events:none}
 .mapkey{align-items:center;justify-content:center;font-size:14px;gap:18px}
 .mapkey span:before{content:'';display:inline-block;width:8px;height:8px;background:white;border-radius:50%;vertical-align:middle;margin-right:7px}
-.mapkey span+span:before{width:20px;height:3px;background:#69dcd9;border-radius:0}
+.mapkey span+span:before{width:20px;height:3px;background:#65f8e3;border-radius:0}
 .mapkey small{color:#bed4ec}
 @media(prefers-reduced-motion:no-preference){
 .sweep{transform-origin:260px 310px;animation:scan 9s linear infinite}
@@ -136,13 +140,13 @@ form{padding:16px}
 @media(max-width:780px){
 .atlas{grid-template-columns:100%;gap:14px}
 .explorer{display:contents}
-.explorer h2 br{display:none}
-.explorer h2 br:after{content:' '}
-.explorer h2 em{margin-left:.15em}
 .explorer p,.explorer label,.filters,#enquire{margin:0}
-.explorer .eyebrow{margin:0}
-.radar{grid-row:4}
-#uk{max-height:465px}
+.radar{grid-row:3;margin-inline:-10px}
+#network{padding:28px 0}
+.explorer h2{font-size:clamp(30px,9vw,44px)}
+.explorer p{font-size:16px}
+#mapFrame{max-width:440px}
+.map-tools{right:8px}
 #places{height:101px}
 .mapkey{gap:11px;font-size:13px}
 }
@@ -150,7 +154,7 @@ form{padding:16px}
 .drive:active{cursor:grabbing}
 .drive svg{width:100%;display:block}
 .way>img{aspect-ratio:1573/1000}
-#names .shield text{stroke:none;font-size:14px}
+#names .shield text{stroke:none;font-size:18px}
 .shield{cursor:pointer}
 .shield:hover rect{fill:#1f82cf}
 #places{height:128px}
