@@ -55,13 +55,13 @@ byId('zoomOut').onclick = () => setZoom(zoom-1);
 const tabs = [...document.querySelectorAll('.filters button')];
 const search = byId('findPlace');
 const places = byId('places');
-let selected = 'Maltby', mode = 0;
+let selected = null, mode = 0;
 const datasets = [cities,motorways];
 function listPlaces() {
   const query = search.value.trim().toLowerCase();
   tabs.forEach((tab,i) => tab.setAttribute('aria-pressed',mode===i));
   const matches = Object.keys(datasets[mode]).filter(n => n.toLowerCase().includes(query));
-  if (!mode) matches.sort((a,b) => (a==='Maltby'?-1:b==='Maltby'?1:a.localeCompare(b)));
+  if (!mode) matches.sort((a,b) => a.localeCompare(b));
   if (query) {
     const rank = n => n.toLowerCase() === query ? 0 : n.toLowerCase().startsWith(query) ? 1 : 2;
     matches.sort((a,b) => rank(a) - rank(b));
@@ -91,6 +91,8 @@ function selectPlace(name) {
 
   clearGPS();
   selected = name;
+  byId('target').setAttribute('visibility','visible');
+  byId('vanBooking').href='/booking/?region='+encodeURIComponent(name);
   const road = motorways[name];
   byId('route').setAttribute('d',road || '');
   const pos = road ? byId('route').getPointAtLength(byId('route').getTotalLength()/2) : null;
@@ -166,7 +168,7 @@ function targetXY() {
   return [matrix.e,matrix.f];
 }
 function updateNearby(name) {
-  const [x,y]=targetXY();
+  const [x,y]=name?targetXY():[0,0];
   const list=byId('near-list');
   const areas=Object.entries(cities).filter(([city])=>city!==name).map(([city,xy])=>{
     const [cx,cy]=xy.split(',').map(Number);
@@ -174,7 +176,10 @@ function updateNearby(name) {
   }).sort((a,b)=>a.distance-b.distance);
   byId('near-title').textContent=motorways[name]?'Near the '+name+' midpoint':'Near '+name;
   list.replaceChildren();
-  for(const {city} of areas.slice(0,3)){
+  const shortcuts = name ? areas.slice(0,3) : (mode ? ['M1','M8','M4','M1 (NI)'] : ['London','Glasgow','Cardiff','Belfast']).map(city=>({city}));
+  if (!name) byId('near-title').textContent=mode?'Explore UK motorways':'Explore UK coverage';
+  list.classList.toggle('overview',!name);
+  for(const {city} of shortcuts){
     const button=document.createElement('button');
     button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V5h12v12M14 8h4l4 5v4H2"/><circle cx="6" cy="18" r="2.5" fill="#ffb52e"/><circle cx="18" cy="18" r="2.5" fill="#ffb52e"/></svg>';
     button.append(document.createTextNode(city));
@@ -209,9 +214,9 @@ function drawLabels(name) {
     rect.after(node);
     if(!active) node.onclick=rect.onclick=()=>pick(text);
   }
-  const [x,y]=targetXY();
-  badge(name,x,y,true);
+  if(name) badge(name,...targetXY(),true);
   const samples = mode ? ['M8','M6','M4','M1 (NI)'] : ['Edinburgh','Belfast','London','Cardiff'];
+  if (!name && !mode) samples.push('Manchester');
   if(zoom>1) samples.push(...(mode?['M62','M5','M1','M25']:['Manchester','Leeds','Aberdeen','Newcastle','Birmingham','Glasgow','Liverpool','Plymouth']));
   for(const n of samples) {
     if(n===name) continue;
@@ -220,16 +225,33 @@ function drawLabels(name) {
     badge(n,cx,cy);
   }
 }
-tabs.forEach((tab,i)=>tab.onclick=()=>pick(i?'M1':'Maltby'));
+function overview(tab=0,keepSearch=false){
+  clearGPS();
+  selected=null;
+  mode=tab;
+  if(!keepSearch) search.value='';
+  listPlaces();
+  byId('target').setAttribute('visibility','hidden');
+  byId('target').setAttribute('transform','translate(240 300)');
+  byId('route').setAttribute('d','');
+  byId('areaGuide').hidden=true;
+  byId('vanBooking').href='/booking/';
+  byId('enquire').href='https://wa.me/447768699738?text='+encodeURIComponent('Hi, can you send a mobile tyre van? My location is ');
+  byId('enquire').textContent='Check van availability ↗';
+  setZoom(1);
+  updateNearby(null);
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>overview(i));
 search.oninput=()=>{
   clearGPS();
   const q=search.value.trim().toLowerCase();
-  if(q) mode=/^(m\d|a\d)/.test(q) || (q==='m' && mode===1) ? 1 : 0;
+  if(!q) return overview(mode);
+  mode=/^(m\d|a\d)/.test(q) || (q==='m' && mode===1) ? 1 : 0;
   listPlaces();
   const first=places.firstElementChild;
   if(first) selectPlace(first.textContent);
   else {
-    byId('areaGuide').hidden=true;
+    overview(mode,true);
     byId('enquire').textContent='Check a postcode ↑';
     byId('enquire').href='#coverage';
   }
@@ -317,9 +339,9 @@ byId('send-pin').onclick = () => {
 };
 byId('clear-gps').onclick = () => {
   clearGPS();
-  pick('Maltby');
+  overview();
   locate.focus();
 };
 byId('postcode').addEventListener('input',clearGPS);
 window.addEventListener('pagehide',clearGPS);
-pick('Maltby');
+overview();

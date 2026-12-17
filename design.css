@@ -49,8 +49,6 @@ h1 em:after{content:'';position:absolute;left:1%;width:100%;height:12%;border-to
 .how h2{text-align:center;margin-bottom:40px}
 .steps li:before{background:var(--orange);color:var(--navy);border-radius:50%;transform:none;font-style:normal}
 .safety{max-width:none;font-size:15px}
-.way{background:#163657}
-.ways:after{display:none}
 label,form>*{min-width:0}
 @media(max-width:1050px){
 .topcall{display:none}
@@ -171,7 +169,6 @@ form{padding:16px}
 .drive{touch-action:pan-y;cursor:grab;user-select:none}
 .drive:active{cursor:grabbing}
 .drive svg{width:100%;display:block}
-.way>img{aspect-ratio:1573/1000}
 #places{height:128px}
 @media(max-width:780px){#places{height:86px}}
 .dock small{display:block;font-size:11px;line-height:1.4;margin-bottom:2px}
@@ -192,3 +189,23 @@ form{padding:16px}
 #clear-gps{color:#46566b}
 @media(max-width:870px){.coverage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:400px){.locate-row{gap:0 8px}.locate-row small{font-size:12px}}
+#near-list.overview{grid-template-columns:repeat(4,minmax(0,1fr))}
+#near-list.overview button{padding-inline:4px;font-size:clamp(12px,3.4cqw,16px)}
+#vanBooking{margin-top:12px;color:white;border:1px solid #7595b9}
+#vanBooking:hover{background:#193e68}
+.fleet-section{background:var(--navy);color:white}
+.fleet-section .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%}
+.fleet-section img{width:100%;height:auto;border-radius:18px}
+.fleet-section h2{font-size:clamp(35px,4vw,52px);margin:0}
+.fleet-section p{color:#d5e4f7}
+.fleet-section a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:white;text-decoration:none;padding:16px 0;border-top:1px solid #446180}
+.fleet-section a span{color:var(--orange);font-weight:750}
+.fleet-section a:hover span{text-decoration:underline}
+.visit summary{padding:14px 0;color:var(--orange);cursor:pointer;font-weight:750}
+.visit h2{margin-bottom:12px}
+#local-guides{padding-bottom:48px}
+@media(max-width:780px){
+.fleet-section .wrap{grid-template-columns:100%;gap:26px}
+#vanBooking{margin-top:0}
+}
+@media(max-width:380px){#near-list.overview{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}

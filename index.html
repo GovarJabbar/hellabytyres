@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hellaby Tyres | 24/7 emergency mobile tyre fitting, UK coverage enquiries</title>
+<title>24/7 Mobile Tyre Fitting Across the UK | Hellaby Tyres</title>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Request 24/7 emergency mobile tyre fitting, puncture repairs or replacement. Send any UK postcode to Hellaby Tyres in Maltby to check availability and get a quote.">
+<meta name="description" content="Book a mobile tyre van anywhere in the UK. Call Hellaby Tyres 24/7 for emergency tyre replacement, puncture repairs or scheduled fitting at home or work.">
 <link rel="canonical" href="https://hellabytyres.co.uk/">
 <meta property="og:url" content="https://hellabytyres.co.uk/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hellaby Tyres: 24/7 emergency mobile tyre fitting">
+<meta property="og:title" content="Hellaby Tyres | UK-wide mobile tyre fitting 24/7">
 <meta property="og:description" content="Flat tyre? We come to you, day or night. WhatsApp or call 07768 699738.">
 <meta property="og:image" content="https://hellabytyres.co.uk/img/van.jpg?v=699738">
 <meta name="theme-color" content="#0B2545">
@@ -21,17 +21,61 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TireShop",
-  "@id": "https://hellabytyres.co.uk/#shop",
-  "name": "Hellaby Precision Tyres",
-  "alternateName": "Hellaby Tyres",
-  "url": "https://hellabytyres.co.uk/",
-  "image": [ "https://hellabytyres.co.uk/img/shop.jpg"],
-  "telephone": "+447768699738",
-  "address": {"@type": "PostalAddress", "streetAddress": "Rotherham Road", "addressLocality": "Maltby, Rotherham", "postalCode": "S66 8ES", "addressCountry": "GB"},
-  "geo": {"@type": "GeoCoordinates", "latitude": 53.423327, "longitude": -1.2322615},
-  "areaServed": ["Rotherham", "Maltby", "Hellaby", "Bramley", "Wickersley", "Dinnington"],
-  "hasMap": "https://maps.app.goo.gl/J5ApejyCz3oq72Mg7"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hellabytyres.co.uk/#organisation",
+      "name": "Hellaby Precision Tyres",
+      "alternateName": "Hellaby Tyres",
+      "url": "https://hellabytyres.co.uk/",
+      "telephone": "+447768699738",
+      "image": "https://hellabytyres.co.uk/img/van.jpg?v=699738",
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "24/7 UK mobile tyre fitting",
+      "serviceType": "Mobile tyre fitting, puncture repairs and emergency tyre replacement",
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "provider": {
+        "@id": "https://hellabytyres.co.uk/#organisation"
+      },
+      "url": "https://hellabytyres.co.uk/24-hour-mobile-tyre-fitting/"
+    },
+    {
+      "@type": "TireShop",
+      "@id": "https://hellabytyres.co.uk/#shop",
+      "name": "Hellaby Precision Tyres – Maltby",
+      "alternateName": "Hellaby Tyres",
+      "url": "https://hellabytyres.co.uk/#visit",
+      "image": [
+        "https://hellabytyres.co.uk/img/shop.jpg"
+      ],
+      "telephone": "+447768699738",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rotherham Road",
+        "addressLocality": "Maltby, Rotherham",
+        "postalCode": "S66 8ES",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 53.423327,
+        "longitude": -1.2322615
+      },
+      "hasMap": "https://maps.app.goo.gl/J5ApejyCz3oq72Mg7",
+      "parentOrganization": {
+        "@id": "https://hellabytyres.co.uk/#organisation"
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -69,20 +113,6 @@ h2 { margin: 0 0 1.75rem; font-size: clamp(2.1rem, 5.5vw, 3.5rem); line-height: 
 .steps b { display: block; font-size: 1.1875rem; margin-bottom: .25rem; }
 .steps span { color: var(--muted); }
 .safety { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-left: 5px solid var(--orange); background: #FFF4EC; border-radius: 0 .5rem .5rem 0; max-width: 46rem; }
-
-/* two ways */
-.ways { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
-.ways::after { content: ""; position: absolute; right: -10%; bottom: -3rem; width: 70%; height: 4rem; background: linear-gradient(var(--blue) 0 70%, var(--orange) 70% 100%); transform: rotate(-8deg); opacity: .35; }
-.ways .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); position: relative; z-index: 1; }
-.way { border-radius: .9rem; overflow: hidden; background: #16246A; display: flex; flex-direction: column; }
-.way img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.way .body { padding: 1.5rem; display: grid; gap: .5rem; flex: 1; }
-.way h3 { margin: 0; font-size: 1.625rem; }
-.way p { margin: 0; color: #D5DBF2; }
-.way .when { color: #fff; font-weight: 800; }
-.way .btn { margin-top: .75rem; justify-self: start; }
-.tag { justify-self: start; background: var(--orange); color: var(--night); font-weight: 800; font-size: .875rem; padding: .2rem .6rem; border-radius: .3rem; }
-.tag.alt { background: #fff; color: var(--navy); }
 
 /* services */
 .services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
@@ -148,7 +178,7 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
     <span>HELLABY<small>TYRES</small></span>
   </a>
   <nav class="links" id="links" aria-label="Main">
-    <a href="#services">Services</a><a href="#book">Quote</a><a href="#network">UK map</a><a href="#reviews">Reviews</a><a href="#visit">Contact</a>
+    <a href="#services">Services</a><a href="#book">Quote</a><a href="#network">UK map</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
   </nav>
   <a class="topcall" href="tel:+447768699738"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2H4a2 2 0 0 0-2 2c0 10 8 18 18 18a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.6-2l-4-1a2 2 0 0 0-2 .6l-1.6 1.7a15 15 0 0 1-5-5l1.6-1.7a2 2 0 0 0 .5-2l-1.3-4A2 2 0 0 0 6 2Z"/></svg><span><small>Emergency callout 24/7</small>07768 699738</span></a>
   <a class="btn" href="/booking/">Book a fitting <span aria-hidden="true">↗</span></a>
@@ -160,10 +190,10 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
       <div>
         <div class="badges">
           <a href="#reviews"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>4.8 on Google</a>
-          <b>24/7 callouts</b>
+          <b>24/7 UK callouts</b>
         </div>
-        <h1>Mobile tyre<br>fitting <em>near you.</em></h1>
-        <p class="lede">Flat tyre or blowout? Call for 24/7 emergency tyre fitting. We’ll confirm the price and arrival time before we set off.</p>
+        <h1>Mobile tyre<br>fitting <em>UK-wide.</em></h1>
+        <p class="lede">Flat tyre or blowout? Our mobile fitting vans come to you across the UK, day or night. Send your location for a price and arrival time.</p>
         <div class="actions">
           <a class="btn btn-call" href="tel:+447768699738"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2H4a2 2 0 0 0-2 2c0 10 8 18 18 18a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.6-2l-4-1a2 2 0 0 0-2 .6l-1.6 1.7a15 15 0 0 1-5-5l1.6-1.7a2 2 0 0 0 .5-2l-1.3-4A2 2 0 0 0 6 2Z"/></svg><span><small>Emergency callout</small>07768 699738</span></a>
           <a class="btn btn-wa" href="https://wa.me/447768699738?text=Hi%2C%20I%20need%20a%20tyre.%20My%20location%3A%20" rel="noopener">
@@ -171,7 +201,7 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
           WhatsApp us
         </a>
         </div>
-        <div class="benefits"><span>Day or night</span><span>Upfront pricing</span><span>All major brands</span></div>
+        <div class="benefits"><span>Home or work</span><span>Upfront pricing</span><span>All major brands</span></div>
       </div>
       <div class="scene">
         <button class="drive" type="button" aria-label="Move the Hellaby van" title="Drag the van or tap to move it">
@@ -797,8 +827,8 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
   <section id="coverage">
     <div class="wrap coverage">
       <div>
-        <h2>Can we reach you?</h2>
-        <p>Enter a UK postcode or use your location to find the nearest town on our map. We’ll confirm availability on WhatsApp.</p>
+        <h2>Where do you need a van?</h2>
+        <p>Send your postcode or use GPS to find a nearby town. We’ll check which van can reach you and when.</p>
       </div>
       <div class="location-options">
       <form class="check" id="check" action="https://wa.me/447768699738">
@@ -829,13 +859,14 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
         <div class="map-intro">
           <div class="map-kicker">UK coverage map</div>
           <h2>Find tyre help<br><em>near you.</em></h2>
-          <p>Pick a town or motorway anywhere in the UK. We’ll check availability and arrival times for your location.</p>
+          <p>Our branches across England, Scotland, Wales and Northern Ireland support our mobile fitting teams. Choose an area to request a van.</p>
         </div>
         <label for="findPlace">Find a city or motorway</label>
         <input type="search" id="findPlace" placeholder="Try Manchester, Belfast or M62" autocomplete="off" aria-controls="places">
         <div class="filters"><button aria-pressed="true">Cities &amp; towns</button><button aria-pressed="false">Motorways</button></div>
         <div id="places" aria-label="Map locations" role="group"></div>
-        <a id="enquire" class="btn btn-wa" href="https://wa.me/447768699738">Ask about Maltby ↗</a>
+        <a id="enquire" class="btn btn-wa" href="https://wa.me/447768699738">Check van availability ↗</a>
+        <a id="vanBooking" class="btn" href="/booking/">Book a van →</a>
         <a id="areaGuide" hidden></a>
       </div>
       <div class="radar">
@@ -889,22 +920,13 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
         </div>
         <div class="mapkey">Illustrative routes · No live tracking</div>
         <div class="nearby">
-          <strong id="near-title">Nearby towns</strong>
+          <strong id="near-title">Explore UK coverage</strong>
           <div id="near-list"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <nav class="wrap local-guides" id="local-guides" aria-label="Local tyre fitting guides">
-    <h2>Local tyre fitting guides</h2>
-    <div><a href="/mobile-tyre-fitting-rotherham/"><span>Rotherham</span> <span aria-hidden="true">↗</span></a>
-<a href="/mobile-tyre-fitting-sheffield/"><span>Sheffield</span> <span aria-hidden="true">↗</span></a>
-<a href="/mobile-tyre-fitting-doncaster/"><span>Doncaster</span> <span aria-hidden="true">↗</span></a>
-<a href="/emergency-tyres-m1/"><span>M1 tyre help</span> <span aria-hidden="true">↗</span></a>
-<a href="/emergency-tyres-m18/"><span>M18 tyre help</span> <span aria-hidden="true">↗</span></a>
-<a href="/24-hour-mobile-tyre-fitting/"><span>24-hour callouts</span> <span aria-hidden="true">↗</span></a></div>
-  </nav>
   <section class="how">
     <div class="wrap">
       <div class="eyebrow">How it works</div><h2>Back on the road in three steps</h2>
@@ -917,30 +939,15 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
     </div>
   </section>
 
-  <section class="ways">
+  <section class="fleet-section" id="contact">
     <div class="wrap">
-      <h2 class="livery">Two ways to get sorted</h2>
-      <div class="grid">
-        <article class="way">
-          <img src="img/van.jpg?v=699738" width="1573" height="1000" alt="Hellaby mobile tyre service van with 07768 699738 on the side" loading="lazy">
-          <div class="body">
-            <span class="tag">24/7 emergency callout</span>
-            <h3 class="livery">We come to you</h3>
-            <p class="when">Any time, day or night</p>
-            <p>Flat at home, at work or on the road? The van carries tyres and fitting kit and comes to you.</p>
-            <a class="btn btn-wa" href="https://wa.me/447768699738?text=Hi%2C%20I%20need%20a%20mobile%20tyre%20fitter.%20My%20location%3A%20" rel="noopener">WhatsApp the van</a>
-          </div>
-        </article>
-        <article class="way">
-          <img src="img/shop.jpg" width="800" height="600" alt="" loading="lazy" style="object-position: 40% 80%">
-          <div class="body">
-            <span class="tag alt">Drive in</span>
-            <h3 class="livery">Visit the shop</h3>
-            <p class="when">Every day from 8:30am, Rotherham Road, Maltby</p>
-            <p>No appointment needed. Racks of new and part-worn tyres, fitted while you wait.</p>
-            <a class="btn btn-call" href="#visit">Find the shop</a>
-          </div>
-        </article>
+      <img src="img/van.jpg?v=699738" width="1573" height="1000" alt="Hellaby mobile tyre fitting van" loading="lazy">
+      <div>
+        <div class="map-kicker">UK mobile fitting</div>
+        <h2>We bring the tyre shop to you.</h2>
+        <p>Our vans carry tyres, fitting tools and wheel balancing equipment. Tell us your tyre size so the fitter can bring the right replacement.</p>
+        <a href="tel:+447768699738"><strong>Emergency callout</strong><span>07768 699738 ↗</span></a>
+        <a href="/booking/?when=later"><strong>Home or work</strong><span>Schedule a van →</span></a>
       </div>
     </div>
   </section>
@@ -949,10 +956,10 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
     <div class="wrap">
       <h2 class="livery">What we do</h2>
       <ul>
-        <li><b>New tyres, all major brands</b><span>Budget to premium, including EV sizes. At the shop or brought to you.</span></li>
+        <li><b>New tyres, all major brands</b><span>Choose from budget to premium tyres, including EV sizes, fitted where you park.</span></li>
         <li><b>Part-worn tyres</b><span>Checked, legal tread, at a lower price.</span></li>
         <li><b>Puncture repairs</b><span>Nails and screws out, repaired if it's safe to.</span></li>
-        <li><b>Tyre replacement</b><span>Blowout or damaged sidewall? We replace it at the shop or where you are.</span></li>
+        <li><b>Tyre replacement</b><span>Blowout or damaged sidewall? Our fitter brings a replacement to your vehicle.</span></li>
         <li><b>Wheel balancing</b><span>For vibration through the steering wheel at speed.</span></li>
         <li><b>Rim clean and slow leaks</b><span>Corroded rims lose air. A clean and a new valve often fixes it without a new tyre.</span></li>
       </ul>
@@ -1015,10 +1022,21 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
     </div>
   </section>
 
+  <nav class="wrap local-guides" id="local-guides" aria-label="Tyre fitting guides">
+    <h2>Tyre fitting guides</h2>
+    <div><a href="/mobile-tyre-fitting-rotherham/"><span>Rotherham</span> <span aria-hidden="true">↗</span></a>
+<a href="/mobile-tyre-fitting-sheffield/"><span>Sheffield</span> <span aria-hidden="true">↗</span></a>
+<a href="/mobile-tyre-fitting-doncaster/"><span>Doncaster</span> <span aria-hidden="true">↗</span></a>
+<a href="/emergency-tyres-m1/"><span>M1 tyre help</span> <span aria-hidden="true">↗</span></a>
+<a href="/emergency-tyres-m18/"><span>M18 tyre help</span> <span aria-hidden="true">↗</span></a>
+<a href="/24-hour-mobile-tyre-fitting/"><span>24-hour callouts</span> <span aria-hidden="true">↗</span></a></div>
+  </nav>
   <section class="visit" id="visit">
     <div class="wrap grid">
       <div>
-        <h2 class="livery">The shop</h2>
+        <h2 class="livery">Visiting a branch?</h2>
+        <p>For your nearest branch, <a href="tel:+447768699738">call 07768 699738</a> with your postcode. For a mobile fitting, <a href="/booking/">book a van</a> wherever you’re parked.</p>
+        <details><summary>Maltby branch details</summary>
         <dl>
           <dt>Address</dt><dd>Rotherham Road, Maltby,<br>Rotherham S66 8ES</dd>
           <dt>Shop</dt><dd>Every day from 8:30am. Driving over late? <a href="tel:+447768699738">Call the shop first</a>.</dd>
@@ -1028,8 +1046,9 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
         </dl>
         <div class="go">
           <p>On the A631 Rotherham Road between Hellaby and Maltby, a few minutes from M18 junction 1.</p>
-          <a class="btn btn-dir" href="https://maps.app.goo.gl/J5ApejyCz3oq72Mg7" rel="noopener">Get directions</a>
+          <a class="btn btn-dir" href="https://maps.app.goo.gl/J5ApejyCz3oq72Mg7" rel="noopener">Directions to Maltby</a>
         </div>
+        </details>
       </div>
       <img src="img/hellaby-exterior.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Hellaby Tyres mobile fitting van outside the Maltby shop">
     </div>
@@ -1037,7 +1056,7 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
 </main>
 
 <footer>
-  <div class="wrap">Hellaby Precision Tyres, Rotherham Road, Maltby, Rotherham S66 8ES.</div>
+  <div class="wrap">Hellaby Precision Tyres · UK-wide mobile tyre fitting · <a href="tel:+447768699738">07768 699738</a></div>
 </footer>
 
 <nav class="dock" aria-label="Contact">

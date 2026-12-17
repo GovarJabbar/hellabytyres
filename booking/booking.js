@@ -15,13 +15,17 @@ const areas = new Map([
   ['m18',['Near the M18','Safe spot off the M18 and junction']],
   ['24h',['24-hour mobile fitting','Postcode, address or landmark']]
 ]);
-const area = areas.get(params.get('area'));
+const region = params.get('region');
+const road = typeof motorways !== 'undefined' && Object.hasOwn(motorways, region);
+const town = typeof cities !== 'undefined' && Object.hasOwn(cities, region);
+const area = road ? ['Near the '+region,'Safe spot off the motorway and junction'] :
+  town ? [region,'Street, postcode or landmark'] : areas.get(params.get('area'));
+if (params.get('when') === 'later') form.elements.when.value = 'later';
 if (area) {
   document.querySelector('.kicker').textContent = area[0];
   place.placeholder = area[1];
-  if (params.get('when') === 'later') form.elements.when.value = 'later';
   const context = document.createElement('p');
-  context.textContent = area[0] + (params.get('area').startsWith('m') ?
+  context.textContent = area[0] + (road || ['m1','m18'].includes(params.get('area')) ?
     ' · Fitting only at a safe location off the motorway.' : ' · Enter your exact fitting location below.');
   form.insertBefore(context, get('formTitle'));
 }
