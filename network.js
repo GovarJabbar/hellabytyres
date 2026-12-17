@@ -77,7 +77,18 @@ function listPlaces() {
   if (!matches.length) places.textContent = 'No match. Try another name or use your postcode above.';
   places.scrollTop = 0;
 }
+const guideLinks = new Map([
+  ['Rotherham','mobile-tyre-fitting-rotherham'], ['Sheffield','mobile-tyre-fitting-sheffield'],
+  ['Doncaster','mobile-tyre-fitting-doncaster'], ['M1','emergency-tyres-m1'], ['M18','emergency-tyres-m18']
+]);
 function selectPlace(name) {
+  const guide = byId('areaGuide');
+  guide.hidden = !guideLinks.has(name);
+  if (!guide.hidden) {
+    guide.href = '/' + guideLinks.get(name) + '/';
+    guide.textContent = name + ' tyre fitting guide →';
+  }
+
   clearGPS();
   selected = name;
   const road = motorways[name];
@@ -218,6 +229,7 @@ search.oninput=()=>{
   const first=places.firstElementChild;
   if(first) selectPlace(first.textContent);
   else {
+    byId('areaGuide').hidden=true;
     byId('enquire').textContent='Check a postcode ↑';
     byId('enquire').href='#coverage';
   }

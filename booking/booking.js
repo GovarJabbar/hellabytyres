@@ -5,6 +5,26 @@ const place = get('place');
 const gps = get('gps');
 const day = get('day');
 const time = get('time');
+// Only accept public service areas. Keep exact locations in the form.
+const params = new URLSearchParams(location.search);
+const areas = new Map([
+  ['rotherham',['Rotherham','Street, postcode or car park']],
+  ['sheffield',['Sheffield','Postcode, parking zone or level']],
+  ['doncaster',['Doncaster','Postcode, gate or parking row']],
+  ['m1',['Near the M1','Safe spot off the M1 and direction']],
+  ['m18',['Near the M18','Safe spot off the M18 and junction']],
+  ['24h',['24-hour mobile fitting','Postcode, address or landmark']]
+]);
+const area = areas.get(params.get('area'));
+if (area) {
+  document.querySelector('.kicker').textContent = area[0];
+  place.placeholder = area[1];
+  if (params.get('when') === 'later') form.elements.when.value = 'later';
+  const context = document.createElement('p');
+  context.textContent = area[0] + (params.get('area').startsWith('m') ?
+    ' · Fitting only at a safe location off the motorway.' : ' · Enter your exact fitting location below.');
+  form.insertBefore(context, get('formTitle'));
+}
 let pending = 0, pin = '', draft = '';
 const ukClock = new Intl.DateTimeFormat('sv-SE',{
   timeZone:'Europe/London', year:'numeric',month:'2-digit',day:'2-digit',
@@ -92,6 +112,7 @@ form.onsubmit = event => {
   const when = get('schedule').disabled ? 'Emergency callout · ASAP' :
     day.value.split('-').reverse().join('/')+' at '+time.value+' (UK time)';
   const fields = [
+    ...(area ? [['Request',area[0]]] : []),
     ['When',when],['Service',val('service')],['Tyre size',val('size')||'Not sure'],
     ['Location',pin?'https://maps.google.com/?q='+pin:val('place')],
     ['Name',val('customer')],['Phone',val('phone')]

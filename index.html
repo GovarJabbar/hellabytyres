@@ -19,6 +19,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TireShop",
+  "@id": "https://hellabytyres.co.uk/#shop",
   "name": "Hellaby Precision Tyres",
   "alternateName": "Hellaby Tyres",
   "url": "https://hellabytyres.co.uk/",
@@ -133,6 +134,7 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
 @media (min-width: 48rem) { .dock { display: none; } }
 </style>
 <link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="/guides.css">
 </head>
 <body>
 
@@ -831,6 +833,7 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
         <div class="filters"><button aria-pressed="true">Cities &amp; towns</button><button aria-pressed="false">Motorways</button></div>
         <div id="places" aria-label="Map locations" role="group"></div>
         <a id="enquire" class="btn btn-wa" href="https://wa.me/447768699738">Ask about Maltby ↗</a>
+        <a id="areaGuide" hidden></a>
       </div>
       <div class="radar">
         <div class="readouts">
@@ -890,6 +893,15 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
     </div>
   </section>
 
+  <nav class="wrap local-guides" id="local-guides" aria-label="Local tyre fitting guides">
+    <h2>Local tyre fitting guides</h2>
+    <div><a href="/mobile-tyre-fitting-rotherham/"><span>Rotherham</span> <span aria-hidden="true">↗</span></a>
+<a href="/mobile-tyre-fitting-sheffield/"><span>Sheffield</span> <span aria-hidden="true">↗</span></a>
+<a href="/mobile-tyre-fitting-doncaster/"><span>Doncaster</span> <span aria-hidden="true">↗</span></a>
+<a href="/emergency-tyres-m1/"><span>M1 tyre help</span> <span aria-hidden="true">↗</span></a>
+<a href="/emergency-tyres-m18/"><span>M18 tyre help</span> <span aria-hidden="true">↗</span></a>
+<a href="/24-hour-mobile-tyre-fitting/"><span>24-hour callouts</span> <span aria-hidden="true">↗</span></a></div>
+  </nav>
   <section class="how">
     <div class="wrap">
       <div class="eyebrow">How it works</div><h2>Back on the road in three steps</h2>
