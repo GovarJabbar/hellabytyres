@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52">
+  <circle cx="26" cy="26" r="25.5" fill="#0b2545"/>
+  <circle cx="26" cy="26" r="20" fill="none" stroke="#ffb52e" stroke-width="6" stroke-dasharray="5 4" transform="rotate(-7 26 26)"/>
+  <circle cx="26" cy="26" r="14" fill="white"/>
+  <path d="M11 26h30M26 11v30M15 15l22 22M15 37l22-22" stroke="#0b2545" stroke-width="4"/>
+  <circle cx="26" cy="26" r="6" fill="#ffb52e" stroke="#0b2545" stroke-width="3"/>
+</svg>
