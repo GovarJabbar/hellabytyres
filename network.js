@@ -43,6 +43,8 @@ function centreSelection() {
 }
 function setZoom(level) {
   zoom = level;
+  byId('uk').classList.toggle('detail',level>1);
+  drawLabels(selected);
   byId('uk').style.width = (zoom*100)+'%';
   byId('zoomOut').disabled = zoom===1;
   byId('zoomIn').disabled = zoom===3;
@@ -82,6 +84,8 @@ function selectPlace(name) {
   byId('route').setAttribute('d',road || '');
   const pos = road ? byId('route').getPointAtLength(byId('route').getTotalLength()/2) : null;
   byId('target').setAttribute('transform','translate('+(pos ? pos.x+','+pos.y : cities[name])+')');
+  drawLabels(name);
+  updateNearby(name);
   if (zoom>1) centreSelection();
   const action = byId('enquire');
   action.textContent = 'Ask about ' + name + ' ↗';
@@ -96,39 +100,114 @@ function pick(name) {
   const b = places.querySelector('[aria-pressed=true]');
   if (b) places.scrollTop = b.offsetTop - 8;
 }
+const dial = byId('uk');
+byId('townCount').textContent = Object.keys(cities).length;
+byId('roadCount').textContent = Object.keys(motorways).length;
+for(let i=0;i<120;i++) {
+  shape('ticks','path',{d:'M240 -19V'+(i%5===0 ? 0 : -11), transform:'rotate('+i*3+' 240 300)'});
+}
+const linksMap = [
+  ['Glasgow','Inverness','Aberdeen','Dundee','Edinburgh','Newcastle','Leeds'],
+  ['Inverness','Perth'],['Belfast','Derry / Londonderry'],['Belfast','Newry'],
+  ['Exeter','Plymouth','Truro'],['Norwich','Cambridge','London'],
+  ['Swansea','Cardiff'],['Hull','Leeds'],['London','Brighton and Hove']
+];
+for(const names of linksMap) {
+  shape('linksMap','path',{d:'M'+names.map(n=>cities[n]).join(' ')});
+}
 for (const [road,d] of Object.entries(motorways)) {
   const line = shape('roads','path',{d});
   line.onclick = () => pick(road);
 }
+const major = new Set([...linksMap.flat(),'Maltby','Birmingham','Manchester','Liverpool',
+  'Bristol','Carlisle','Nottingham','Southampton','Preston','Oxford','York','Gloucester','Stoke-on-Trent']);
 for (const [city,xy] of Object.entries(cities)) {
   const [cx,cy] = xy.split(',');
-  const dot = shape('points','circle',{cx,cy,r:3.2});
+  const dot = shape('points','circle',{cx,cy,r:major.has(city)?6:3.7,class:major.has(city)?'major':'minor'});
   dot.onclick = () => pick(city);
 }
-for(const [name,x,y] of [['Inverness',272,142],['Aberdeen',315,198],['Glasgow',49,233],['Edinburgh',313,253],['Belfast',26,316],['Newcastle',340,304],['Leeds',376,370],['Manchester',45,381],['Maltby',380,403],['Birmingham',352,463],['Cardiff',92,495],['London',380,515],['Plymouth',80,568]]) {
-  const [cx,cy]=cities[name].split(',').map(Number);
-  const left=x<cx;
-  shape('names','path',{d:'M'+cx+' '+cy+'L'+(left?x+name.length*10+3:x-4)+' '+(y-5),stroke:'#92b7d4','stroke-width':1,'pointer-events':'none'});
-  const label=shape('names','text',{x,y});
-  label.textContent=name;
-  label.onclick=()=>pick(name);
+
+// Use the existing schematic routes for each illustration, independent of customer locations.
+for (const [i,path] of [motorways.M6,motorways.M4,motorways.M1,
+  'M'+linksMap[0].slice(0,4).map(n=>cities[n]).join(' '),
+  'M'+linksMap[2].map(n=>cities[n]).join(' ')].entries()) {
+  const van = shape('fleet','use',{href:'#miniVan'});
+  const animation = document.createElementNS(dial.namespaceURI,'animateMotion');
+  const attrs = {path,rotate:'auto',dur:(11+i*2)+'s',begin:'-'+(2+i*3)+'s',repeatCount:'indefinite',
+    calcMode:'linear',keyTimes:'0;0.5;1',keyPoints:'0;1;0'};
+  for(const [k,v] of Object.entries(attrs)) animation.setAttribute(k,v);
+  van.append(animation);
 }
-for (const [road,x,y,anchor] of [
-  ['M8',185,193,'212,261'],['M6',180,329,'230,333'],
-  ['M62',405,332,'279,377'],['M1',337,423,'277,418'],
-  ['M5',154,447,'199,477'],['M4',250,535,'270,492'],
-  ['M25',392,554,'315,503']]) {
-  const shield = shape('names','g',{class:'shield',transform:'translate('+x+','+y+')'});
-  const [ax,ay]=anchor.split(',');
-  function add(tag,attrs) {
-    const el=shape('names',tag,attrs);
-    shield.append(el);
-    return el;
+const motion = byId('motion');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+function setMotion(paused) {
+  if(paused) dial.pauseAnimations(); else dial.unpauseAnimations();
+  dial.classList.toggle('paused',paused);
+  motion.textContent=paused?'▶':'Ⅱ';
+  motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+}
+setMotion(reduce.matches);
+reduce.addEventListener('change',()=>setMotion(reduce.matches));
+motion.onclick=()=>setMotion(!dial.animationsPaused());
+
+function targetXY() {
+  const matrix = byId('target').transform.baseVal.getItem(0).matrix;
+  return [matrix.e,matrix.f];
+}
+function updateNearby(name) {
+  const [x,y]=targetXY();
+  const list=byId('near-list');
+  const areas=Object.entries(cities).filter(([city])=>city!==name).map(([city,xy])=>{
+    const [cx,cy]=xy.split(',').map(Number);
+    return {city,distance:Math.hypot(cx-x,cy-y)};
+  }).sort((a,b)=>a.distance-b.distance);
+  byId('near-title').textContent=motorways[name]?'Near the '+name+' midpoint':'Near '+name;
+  list.replaceChildren();
+  for(const {city} of areas.slice(0,3)){
+    const button=document.createElement('button');
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V5h12v12M14 8h4l4 5v4H2"/><circle cx="6" cy="18" r="2.5" fill="#ffb52e"/><circle cx="18" cy="18" r="2.5" fill="#ffb52e"/></svg>';
+    button.append(document.createTextNode(city));
+    const action=document.createElement('small');
+    action.textContent='Select →';
+    button.append(action);
+    button.onclick=()=>pick(city);
+    list.append(button);
   }
-  add('path',{d:'M0 0L'+(ax-x)+' '+(ay-y),stroke:'#75c6ff','pointer-events':'none'});
-  add('rect',{x:-25,y:-14,width:50,height:28,rx:5,fill:'#155baf',stroke:'#badfff'});
-  add('text',{'text-anchor':'middle',y:6}).textContent=road;
-  shield.onclick=()=>pick(road);
+}
+function drawLabels(name) {
+  byId('names').replaceChildren();
+  byId('focusLabel').replaceChildren();
+  const taken=[];
+  function badge(text,x,y,active=false) {
+    const id=active?'focusLabel':'names';
+    const scale=zoom===1?1:1.35/zoom;
+    const size=(active?25:22)*scale;
+    const node=shape(id,'text',{'font-size':size,'text-anchor':'middle',y:y+size*.34});
+    node.textContent=text;
+    const w=node.getComputedTextLength()+24*scale, h=size+13*scale;
+    const left=x<225 && text!=='Edinburgh';
+    const offset=19*scale;
+    const bx=Math.max(-96,Math.min(576-w,left?x-offset-w:x+offset));
+    if(!active && taken.some(a=>Math.abs(a.y-y)<h+10 && bx<a.bx+a.w+8 && bx+w>a.bx-8)){
+      node.remove();
+      return;
+    }
+    taken.push({bx,w,y});
+    const rect=shape(id,'rect',{x:bx,y:y-h/2,width:w,height:h,rx:h/2});
+    node.setAttribute('x',bx+w/2);
+    rect.after(node);
+    if(!active) node.onclick=rect.onclick=()=>pick(text);
+  }
+  const [x,y]=targetXY();
+  badge(name,x,y,true);
+  const samples = mode ? ['M8','M6','M4','M1 (NI)'] : ['Edinburgh','Belfast','London','Cardiff'];
+  if(zoom>1) samples.push(...(mode?['M62','M5','M1','M25']:['Manchester','Leeds','Aberdeen','Newcastle','Birmingham','Glasgow','Liverpool','Plymouth']));
+  for(const n of samples) {
+    if(n===name) continue;
+    const xy = cities[n] || motorways[n].slice(1).split(' ')[1];
+    const [cx,cy]=xy.split(',').map(Number);
+    badge(n,cx,cy);
+  }
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>pick(i?'M1':'Maltby'));
 search.oninput=()=>{

@@ -821,8 +821,11 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
   <section id="network">
     <div class="wrap atlas">
       <div class="explorer">
-        <h2>UK coverage <em>map</em></h2>
-        <p>Tap a city or motorway to ask about availability on WhatsApp.</p>
+        <div class="map-intro">
+          <div class="map-kicker">UK coverage map</div>
+          <h2>Find tyre help<br><em>near you.</em></h2>
+          <p>Pick a town or motorway anywhere in the UK. We’ll check availability and arrival times for your location.</p>
+        </div>
         <label for="findPlace">Find a city or motorway</label>
         <input type="search" id="findPlace" placeholder="Try Manchester, Belfast or M62" autocomplete="off" aria-controls="places">
         <div class="filters"><button aria-pressed="true">Cities &amp; towns</button><button aria-pressed="false">Motorways</button></div>
@@ -830,34 +833,59 @@ footer { padding: 2rem 0 6.5rem; font-size: .9375rem; color: var(--muted); }
         <a id="enquire" class="btn btn-wa" href="https://wa.me/447768699738">Ask about Maltby ↗</a>
       </div>
       <div class="radar">
-        <div class="map-tools">
-          <button id="zoomIn" aria-label="Zoom in">+</button>
-          <button id="zoomOut" aria-label="Zoom out" disabled>−</button>
+        <div class="readouts">
+          <span><i></i><b id="townCount"></b> locations</span>
+          <span><b id="roadCount"></b> motorways</span>
         </div>
         <div id="mapFrame" tabindex="0" role="region" aria-label="UK map. Scroll to move around when zoomed in.">
-        <svg viewBox="0 -15 520 635" id="uk" role="img" aria-label="UK cities and illustrative motorway routes">
+        <svg viewBox="-110 -50 700 700" id="uk" role="img" aria-label="UK cities and motorways with illustrative van journeys">
           <defs>
-            <radialGradient id="sea"><stop stop-color="#154874"/><stop offset="1" stop-color="#0b2545"/></radialGradient>
-            <linearGradient id="land" x2=".5" y2="1"><stop stop-color="#4483ad"/><stop offset="1" stop-color="#20567f"/></linearGradient>
-            <pattern id="mesh" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" fill="none" stroke="#82bcd9" stroke-opacity=".16"/></pattern>
+            <radialGradient id="sea"><stop stop-color="#163e6e"/><stop offset=".8" stop-color="#0c2446"/><stop offset="1" stop-color="#05152b"/></radialGradient>
+            <linearGradient id="land" x2=".5" y2="1"><stop stop-color="#28558c"/><stop offset="1" stop-color="#224a7b"/></linearGradient>
+            <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="240" y1="300" x2="95" y2="144">
+              <stop stop-color="#ffbb4f" stop-opacity=".52"/><stop offset="1" stop-color="#ffad27" stop-opacity="0"/>
+            </linearGradient>
+            <g id="miniVan">
+              <rect x="-13" y="-7" width="26" height="14" rx="4" fill="#f9fcff" stroke="#071931" stroke-width="1.8"/>
+              <path fill="#14355a" d="M4 -5H8V5H4Z"/><path stroke="#f7ab20" stroke-width="3" d="M-6 -5V5"/>
+              <path stroke="#fff7ce" stroke-width="3" d="M12 -4h3M12 4h3"/>
+            </g>
           </defs>
-          <circle cx="260" cy="310" r="258" fill="url(#sea)"/>
-          <circle cx="260" cy="310" r="258" fill="url(#mesh)"/>
-          <g fill="none" stroke="#82c9ff" stroke-opacity=".22">
-            <circle cx="260" cy="310" r="257" stroke-dasharray="2 6" stroke-width="5"/>
-            <circle cx="260" cy="310" r="245"/><circle cx="260" cy="310" r="175"/><circle cx="260" cy="310" r="95"/>
+          <circle cx="240" cy="300" r="347" fill="#193b65" stroke="#375a82" stroke-width="3"/>
+          <circle cx="240" cy="300" r="323" fill="url(#sea)" stroke="#06152d" stroke-width="5"/>
+          <g fill="none" stroke="#83a7cf" stroke-width="1.5" stroke-opacity=".29">
+            <circle cx="240" cy="300" r="320"/><circle cx="240" cy="300" r="240"/>
+            <circle cx="240" cy="300" r="160"/><circle cx="240" cy="300" r="80"/>
+            <path d="M-80 300H560M240 -20V620"/>
+            <g id="ticks"></g>
           </g>
-          <path id="coast" fill="url(#land)" stroke="#a3d7f8" stroke-width="1.3"/>
-          <path class="sweep" d="M260 310L260 66A244 244 0 0 1 400 110Z" fill="#59e8c6" opacity=".1"/>
-          <g id="roads" fill="none" stroke="#65f8e3" stroke-width="3" stroke-linejoin="round"/>
-          <g id="points" fill="white"/>
+          <path id="coast" fill="url(#land)" stroke="#80acdd" stroke-width="1.35"/>
+          <g id="linksMap" fill="none" stroke="#a8c7eb" stroke-width="2.3" opacity=".65"/>
+          <g id="roads" fill="none" stroke="#9abce0" stroke-width="3" stroke-linejoin="round"/>
+          <g class="sweep" pointer-events="none">
+            <path d="M240 300L-79 300A319 319 0 0 0 6 517Z" fill="url(#beam)"/>
+            <path d="M240 300L6 517" stroke="#ffbd59" stroke-width="10" opacity=".17"/>
+            <path d="M240 300L6 517" stroke="#ffce86" stroke-width="3"/>
+          </g>
+          <g id="points" fill="#ffb72f" stroke="#0b2545" stroke-width="2"/>
+          <g id="fleet" pointer-events="none"></g>
           <g id="names"></g>
           <path id="route" fill="none" stroke="#ffbc36" stroke-width="5" stroke-linecap="round"/>
           <g id="target" pointer-events="none"><circle class="pulse" r="18" fill="none" stroke="#ffbc36" stroke-width="3"/><circle r="7" fill="#ffbc36" stroke="#fff" stroke-width="2"/></g>
+          <g id="focusLabel" pointer-events="none"></g>
           <g id="gps-marker" visibility="hidden" pointer-events="none"><circle r="12" fill="#389bff" opacity=".4"/><circle r="6" fill="#0078ff" stroke="white" stroke-width="2.5"/></g>
         </svg>
         </div>
-        <div class="mapkey"><span>City</span><span>Motorway</span><small>Illustrative routes</small></div>
+        <div class="map-tools">
+          <button id="zoomOut" aria-label="Zoom out" disabled>−</button>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+          <button id="motion" aria-label="Pause animation">Ⅱ</button>
+        </div>
+        <div class="mapkey">Illustrative routes · No live tracking</div>
+        <div class="nearby">
+          <strong id="near-title">Nearby towns</strong>
+          <div id="near-list"></div>
+        </div>
       </div>
     </div>
   </section>
